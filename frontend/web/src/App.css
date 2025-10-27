@@ -1,0 +1,693 @@
+/* App.css */
+:root {
+  --primary-color: #ff0000;
+  --secondary-color: #000000;
+  --accent-color: #8b0000;
+  --text-color: #ffffff;
+  --background-color: #121212;
+  --card-bg: #1e1e1e;
+  --success-color: #4caf50;
+  --error-color: #f44336;
+  --warning-color: #ff9800;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Gothic A1', sans-serif;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header Styles */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--secondary-color);
+  border-bottom: 2px solid var(--primary-color);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--primary-color);
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.fhe-badge {
+  background-color: rgba(139, 0, 0, 0.3);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--accent-color);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.join-btn, .create-proposal-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.join-btn:hover, .create-proposal-btn:hover {
+  background-color: #cc0000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 0, 0, 0.3);
+}
+
+.wallet-connect-wrapper {
+  margin-left: 1rem;
+}
+
+/* Main Game Container */
+.game-container {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-board {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
+}
+
+/* Player Circle Layout */
+.player-circle {
+  position: relative;
+  width: 500px;
+  height: 500px;
+  margin: 0 auto;
+  border: 3px solid var(--accent-color);
+  border-radius: 50%;
+  background-color: rgba(30, 30, 30, 0.7);
+  box-shadow: 0 0 30px rgba(139, 0, 0, 0.5);
+}
+
+.game-phase-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 10;
+}
+
+.phase-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+}
+
+.phase-dot.night {
+  background-color: #00008b;
+  box-shadow: 0 0 10px #00008b;
+}
+
+.phase-dot.day {
+  background-color: #8b0000;
+  box-shadow: 0 0 10px #8b0000;
+}
+
+.phase-dot.voting {
+  background-color: #8b008b;
+  box-shadow: 0 0 10px #8b008b;
+}
+
+.alive-players {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.player-token {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background-color: var(--card-bg);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  left: 50%;
+  top: 50%;
+  margin-left: -30px;
+  margin-top: -30px;
+  border: 2px solid var(--accent-color);
+}
+
+.player-token:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px var(--primary-color);
+}
+
+.player-token.you {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 10px var(--primary-color);
+}
+
+.token-base {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--secondary-color);
+  z-index: 1;
+}
+
+.token-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,0,0,0.3) 0%, rgba(255,0,0,0) 70%);
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.player-token:hover .token-glow {
+  opacity: 1;
+}
+
+.player-id {
+  position: relative;
+  z-index: 3;
+  font-weight: bold;
+  color: white;
+}
+
+.vote-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: var(--primary-color);
+  color: white;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.7rem;
+  z-index: 4;
+}
+
+.dead-players {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.dead-player-token {
+  width: 40px;
+  height: 40px;
+  background-color: #333;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.7;
+}
+
+.skull-icon {
+  font-size: 1.2rem;
+}
+
+/* Game Controls */
+.game-controls {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.controls-section {
+  flex: 1;
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid var(--accent-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.controls-section h2 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  border-bottom: 1px solid var(--accent-color);
+  padding-bottom: 0.5rem;
+}
+
+.controls-section h3, .controls-section h4 {
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.target-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.target-btn {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  border: 1px solid var(--accent-color);
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.target-btn:hover {
+  background-color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.no-actions {
+  color: #777;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem;
+}
+
+.actions-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.action-item {
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #333;
+}
+
+.action-time {
+  color: #777;
+  font-size: 0.8rem;
+}
+
+.action-details {
+  flex: 1;
+}
+
+/* Role Glossary */
+.role-glossary {
+  margin-top: 1rem;
+}
+
+.role-item {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.role-name {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 0.3rem;
+}
+
+.role-description {
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.player-modal, .role-reveal-modal .modal-content {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--accent-color);
+}
+
+.modal-header h2 {
+  color: var(--primary-color);
+  font-size: 1.5rem;
+}
+
+.close-modal {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-item span {
+  color: #777;
+}
+
+.info-item strong {
+  color: var(--text-color);
+}
+
+.info-item strong.alive {
+  color: var(--success-color);
+}
+
+.info-item strong.dead {
+  color: var(--error-color);
+}
+
+.role-section h3 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.encrypted-role {
+  background-color: rgba(139, 0, 0, 0.2);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  padding: 1rem;
+}
+
+.fhe-tag {
+  display: inline-block;
+  background-color: rgba(139, 0, 0, 0.3);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--accent-color);
+}
+
+.role-data {
+  margin: 1rem 0;
+  font-family: monospace;
+  word-break: break-all;
+}
+
+.decrypt-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.decrypt-btn:hover {
+  background-color: #cc0000;
+}
+
+.role-reveal-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+.role-reveal-modal .modal-content {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  border: 2px solid var(--primary-color);
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+.revealed-role {
+  margin: 2rem 0;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: 20px;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.role-badge.werewolf {
+  background-color: #8b0000;
+  color: white;
+}
+
+.role-badge.villager {
+  background-color: #006400;
+  color: white;
+}
+
+.role-badge.seer {
+  background-color: #4b0082;
+  color: white;
+}
+
+.role-badge.doctor {
+  background-color: #00008b;
+  color: white;
+}
+
+.close-btn {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background-color: #333;
+}
+
+/* Transaction Modal */
+.transaction-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.transaction-content {
+  background-color: var(--card-bg);
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid var(--accent-color);
+  max-width: 400px;
+  width: 90%;
+}
+
+.transaction-icon {
+  margin-bottom: 1rem;
+}
+
+.transaction-icon.pending .fhe-spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 0, 0, 0.3);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+.transaction-icon.success .success-icon {
+  font-size: 3rem;
+  color: var(--success-color);
+}
+
+.transaction-icon.error .error-icon {
+  font-size: 3rem;
+  color: var(--error-color);
+}
+
+.transaction-message {
+  font-size: 1.1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Loading Screen */
+.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--background-color);
+  z-index: 1000;
+}
+
+.skull-spinner {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Footer Styles */
+.app-footer {
+  background-color: var(--secondary-color);
+  padding: 1.5rem 2rem;
+  border-top: 1px solid var(--accent-color);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-disclaimer {
+  max-width: 600px;
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-link {
+  color: var(--text-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: var(--primary-color);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .game-controls {
+    flex-direction: column;
+  }
+  
+  .player-circle {
+    width: 300px;
+    height: 300px;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .footer-links {
+    justify-content: space-between;
+  }
+}
